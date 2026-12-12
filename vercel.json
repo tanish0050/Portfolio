@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/Tanish_Kumar_Portfolio_Updated.html"
+    }
+  ]
+}
