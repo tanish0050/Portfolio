@@ -1,0 +1,607 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tanish Kumar — AI/ML Portfolio</title>
+<meta name="claude:search" content="A personal portfolio site for an AI and machine learning student. Visitors read an animated intro with rotating roles, open arched doors to reveal projects, and scroll a timeline of education and work. Dark and light themes with colorful door illustrations. Similar to a developer portfolio or resume website.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c1d21;--fg:#f2f1ee;--mut:#9a9ca3;--line:#34363c;--card:#26272c;--tag:#fbfaf6;--tagfg:#1c1d21;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+:root[data-theme=light]{--bg:#ecebe7;--fg:#1c1d21;--mut:#62646b;--line:#cfcdc6;--card:#f7f6f2;--tag:#fff;color-scheme:light}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#ecebe7;--fg:#1c1d21;--mut:#62646b;--line:#cfcdc6;--card:#f7f6f2;--tag:#fff;color-scheme:light}}
+*{box-sizing:border-box}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);display:flex;gap:22px;align-items:center;padding:14px 5vw;border-bottom:1px solid var(--line);font-size:14px}
+nav b{margin-right:auto}nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--fg)}
+#tg{border:1px solid var(--line);background:none;color:var(--fg);border-radius:20px;padding:5px 12px;cursor:pointer;font:inherit}
+section{padding:90px 5vw;max-width:1180px;margin:auto}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;min-height:82vh}
+.hero h1{font-size:clamp(44px,7vw,92px);font-weight:800}
+.hero h1 span{display:block;color:var(--mut);font-weight:500}
+.tag{display:inline-block;margin-top:22px;background:var(--tag);color:var(--tagfg);font:600 clamp(24px,3.4vw,42px) "Bricolage Grotesque",sans-serif;padding:16px 26px 12px;border-radius:6px;transform:rotate(-3deg);box-shadow:0 14px 30px rgba(0,0,0,.35);position:relative;min-width:12ch}
+.tag::before{content:"";position:absolute;left:12px;right:12px;top:-7px;height:14px;background:radial-gradient(circle,#8b8d93 3px,transparent 3.5px) 0 0/22px 14px repeat-x}
+.tag i{font-style:normal;display:inline-block;transition:opacity .3s,transform .3s}.tag i.out{opacity:0;transform:translateY(-12px)}
+.hero p{color:var(--mut);max-width:46ch;margin:30px 0}
+.btn{display:inline-block;background:var(--fg);color:var(--bg);padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:600;margin-right:12px}
+.btn.o{background:none;color:var(--fg);border:1px solid var(--line)}
+.ph{border-radius:200px 200px 16px 16px;overflow:hidden;aspect-ratio:3/4;max-width:360px;justify-self:center;border:6px solid var(--card)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+h2{font-size:clamp(34px,5vw,60px);font-weight:800;text-align:center;margin-bottom:10px}
+.sub{text-align:center;color:var(--mut);margin:0 0 50px}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.door{perspective:1200px;cursor:pointer;border:0;background:none;padding:0;color:var(--fg);font:inherit;text-align:left}
+.frame{position:relative;aspect-ratio:3/5;border-radius:160px 160px 6px 6px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.in{position:absolute;inset:0;padding:70px 22px 22px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px}
+.in h3{font-size:24px;margin-bottom:8px}.in p{margin:0 0 10px;color:var(--mut)}.in small{color:var(--mut)}
+.leaf{position:absolute;inset:0;border-radius:inherit;transform-origin:left;transition:transform .9s cubic-bezier(.6,0,.2,1);display:flex;align-items:center;justify-content:center;font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;box-shadow:inset 0 0 0 12px rgba(255,255,255,.06)}
+.leaf::after{content:"";position:absolute;right:22px;top:55%;width:34px;height:8px;border-radius:4px;background:#e6c35c}
+.door[aria-expanded=true] .leaf{transform:rotateY(-105deg)}
+.d1 .leaf{background:#2f5fd0}.d2 .leaf{background:#4a4f5c}.d3 .leaf{background:#5f9a6a}
+.tl{display:grid;grid-template-columns:1fr 1.3fr;gap:50px}
+.yr{position:sticky;top:120px;align-self:start;font:800 clamp(90px,16vw,200px)/.9 "Bricolage Grotesque",sans-serif;color:transparent;-webkit-text-stroke:2px var(--fg)}
+.ev{border-left:2px solid var(--line);padding:0 0 46px 28px;position:relative}
+.ev::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--fg)}
+.ev h3{font-size:22px}.ev .w{color:var(--mut);font-size:14px;margin:4px 0 10px}.ev ul{margin:0;padding-left:18px;color:var(--mut)}
+.sk{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:820px;margin:auto}
+.sk span{border:1px solid var(--line);padding:8px 16px;border-radius:30px}
+footer{text-align:center;padding:60px 5vw 80px;border-top:1px solid var(--line)}
+footer h2{margin-bottom:20px}
+:focus-visible{outline:2px solid #2f5fd0;outline-offset:3px}
+@media (max-width:760px){.hero,.tl{grid-template-columns:1fr}.ph{max-width:260px;grid-row:1}.doors{grid-template-columns:1fr;max-width:330px;margin:auto}.yr{position:static}nav a.h{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--bg:#f1f0ec;--fg:#17181d;--mut:#696b73;--line:#d8d6cf;--card:#f8f7f3}
+:root[data-theme=dark]{--bg:#17181d;--fg:#f4f3ef;--mut:#a1a2a8;--line:#34363c;--card:#26272c}
+body{background:radial-gradient(circle at 82% 16%,rgba(91,107,224,.07),transparent 24rem),var(--bg)}
+nav{height:72px;padding:0 5vw;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+nav b{font-family:"Bricolage Grotesque",sans-serif;font-size:18px}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:2px;background:var(--fg);transition:right .25s}
+nav a:hover::after{right:0}
+#tg{padding:7px 14px}
+section{position:relative;padding:110px 5vw}
+.hero{min-height:calc(100vh - 72px);gap:clamp(40px,8vw,110px)}
+.hero h1{letter-spacing:-.055em}
+.hero h1 span{margin-top:8px}
+.tag{margin:18px 0 0 12px;box-shadow:0 10px 24px rgba(28,29,33,.15);animation:float 3.2s ease-in-out infinite}
+.hero p{font-size:18px;line-height:1.7}
+.btn{transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(23,24,29,.12)}
+.ph{position:relative;width:min(100%,460px);aspect-ratio:3/4.3;max-width:none;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
+.ph::before{content:"";position:absolute;z-index:-1;left:-8%;bottom:8%;width:116%;height:38%;background:linear-gradient(135deg,rgba(101,92,224,.16),rgba(255,255,255,.04));filter:blur(1px);transform:rotate(-3deg)}
+.ph::after{content:"AI / ML";position:absolute;z-index:3;left:-9%;bottom:-1%;transform:rotate(-8deg);padding:10px 38px 8px;border-radius:3px;background:#f8f7f3;color:#17181d;font:800 22px "Bricolage Grotesque",sans-serif;letter-spacing:.08em;box-shadow:0 12px 24px rgba(23,24,29,.18);animation:ribbonIn .9s cubic-bezier(.2,.8,.2,1) .35s both}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:center 18%;border-radius:0;filter:saturate(.82) contrast(1.03);mask-image:linear-gradient(to bottom,#000 82%,transparent 100%)}
+h2{letter-spacing:-.035em}
+.doors{align-items:stretch}
+.door{transition:transform .35s}
+.door:hover{transform:translateY(-8px)}
+.frame{background:var(--card);box-shadow:0 18px 40px rgba(23,24,29,.08)}
+.in{padding:32px 26px}
+.in h3{font-size:25px}
+.in p{line-height:1.55}
+.leaf{font-size:24px;letter-spacing:-.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 16px 35px rgba(23,24,29,.10)}
+.d1 .leaf{background:linear-gradient(145deg,#3866d8,#2452bd)}
+.d2 .leaf{background:linear-gradient(145deg,#7657e8,#3b8fbc)}
+.d3 .leaf{background:linear-gradient(145deg,#71a87b,#4f815b)}
+.d4 .leaf{background:linear-gradient(145deg,#d16b45,#8e3c72)}
+.tl{gap:70px}
+.yr{font-size:clamp(82px,13vw,170px);-webkit-text-stroke:1.5px var(--fg);opacity:.85}
+.ev{border-left-width:1px;padding-bottom:58px}
+.ev::before{left:-6px;width:11px;height:11px}
+.ev h3{letter-spacing:-.02em}
+.sk span{background:var(--card);transition:transform .25s,border-color .25s}
+.sk span:hover{transform:translateY(-4px);border-color:var(--fg)}
+footer{background:var(--card)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+@keyframes float{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-7px)}}
+@keyframes ribbonIn{from{opacity:0;transform:translateX(-35px) rotate(-14deg)}to{opacity:1;transform:translateX(0) rotate(-8deg)}}
+@media (max-width:760px){nav{height:62px}.hero{min-height:auto;padding-top:90px}.hero h1{font-size:54px}.hero p{font-size:16px}.ph{width:min(82vw,330px);aspect-ratio:3/4;max-width:none}.ph::after{left:-4%;font-size:17px;padding:8px 24px}.doors{max-width:300px}.tl{gap:24px}.ev{padding-left:20px}.yr{margin-bottom:24px}}
+
+/* --- Portfolio polish: larger editorial portrait + richer project motion --- */
+.hero{grid-template-columns:minmax(0,1.08fr) minmax(390px,.92fr);gap:clamp(28px,4vw,64px);overflow:visible}
+.hero>div:first-child{position:relative;z-index:2}
+.hero h1{font-size:clamp(54px,7.2vw,104px);line-height:.98}
+.hero .tag{margin-top:26px}
+.ph{
+  width:min(100%,560px);height:min(78vh,720px);aspect-ratio:auto;
+  justify-self:end;align-self:end;position:relative;overflow:visible;
+  border:0;border-radius:0;background:transparent;box-shadow:none;
+  isolation:isolate;margin-right:1.5vw;
+}
+.ph::before{
+  z-index:-1;left:2%;bottom:7%;width:95%;height:48%;
+  background:linear-gradient(135deg,rgba(92,105,232,.22),rgba(28,190,190,.08));
+  filter:blur(2px);transform:rotate(-5deg);
+}
+.ph::after{
+  content:"AI / ML  •  BUILDER";left:-8%;bottom:9%;z-index:4;
+  padding:11px 34px 9px;font-size:clamp(16px,1.8vw,22px);
+  transform:rotate(-8deg);letter-spacing:.09em;
+}
+.ph img{
+  width:100%;height:100%;object-fit:contain;object-position:center bottom;
+  border-radius:0;filter:drop-shadow(0 26px 36px rgba(0,0,0,.18));
+  mask-image:linear-gradient(to bottom,#000 91%,transparent 100%);
+}
+.ph .portrait-note{
+  position:absolute;right:-4%;top:15%;z-index:4;
+  writing-mode:vertical-rl;letter-spacing:.18em;text-transform:uppercase;
+  font-size:10px;font-weight:600;color:var(--mut);
+}
+.hero::after{
+  content:"";position:absolute;right:0;top:16%;width:220px;height:220px;
+  border:1px solid var(--line);border-radius:50%;opacity:.45;pointer-events:none;
+  transform:translateX(30%);
+}
+#work{overflow:hidden}
+#work .doors{gap:clamp(18px,2.5vw,32px);perspective:1400px}
+.door{position:relative;transform-style:preserve-3d;will-change:transform}
+.frame{
+  border-radius:150px 150px 12px 12px;min-height:430px;
+  transition:box-shadow .45s,border-color .45s,transform .45s;
+  box-shadow:0 18px 45px rgba(0,0,0,.12);
+}
+.door:hover .frame,.door:focus-visible .frame{
+  box-shadow:0 28px 65px rgba(45,75,180,.2);
+  border-color:rgba(120,135,255,.65);
+}
+.in{z-index:1;padding:34px 26px 28px;gap:7px}
+.in h3{font-size:clamp(22px,2vw,28px)}
+.in p{font-size:14px}
+.in small{font-size:11px;line-height:1.5}
+.leaf{
+  z-index:2;backface-visibility:hidden;
+  transition:transform 1s cubic-bezier(.2,.8,.2,1),filter .5s;
+}
+.leaf::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.2) 48%,transparent 68%);
+  transform:translateX(-130%);transition:transform .8s ease;
+}
+.door:hover .leaf::before{transform:translateX(130%)}
+.door[aria-expanded=true] .leaf{filter:brightness(.78)}
+.door::after{
+  content:"";position:absolute;top:16px;left:20px;z-index:3;
+  color:rgba(255,255,255,.78);font:600 11px "Instrument Sans",sans-serif;
+  letter-spacing:.15em;pointer-events:none;
+}
+.d1::after{content:"01 / AI SYSTEMS"}.d2::after{content:"02 / CAREER TECH"}.d3::after{content:"03 / INTERNSHIP PROJECT"}.d4::after{content:"04 / PRODUCT BUILD"}
+.sk span{cursor:default}
+footer{position:relative;overflow:hidden}
+footer::before{
+  content:"";position:absolute;width:280px;height:280px;border:1px solid var(--line);
+  border-radius:50%;left:-130px;top:-120px;opacity:.5
+}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;gap:12px}
+ .hero>div:first-child{grid-row:2}
+ .ph{grid-row:1;width:min(92vw,390px);height:min(64vh,500px);justify-self:center;margin:0 auto}
+ .ph::after{left:-3%;bottom:7%;font-size:15px;padding:8px 22px}
+ .ph .portrait-note{right:-2%;top:10%}
+ .hero h1{font-size:clamp(48px,13vw,68px)}
+ .frame{min-height:400px}
+}
+@media(prefers-reduced-motion:reduce){
+ .door,.frame,.leaf,.leaf::before{transition:none!important}
+}
+
+
+/* Final hero portrait treatment: original photo, transparent edges, no photo card or ribbon. */
+.ph{
+  width:min(100%,520px);height:min(76vh,680px);aspect-ratio:auto;
+  justify-self:end;align-self:end;position:relative;overflow:visible;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;margin-right:1vw;isolation:isolate;
+}
+.ph::before{
+  content:"";position:absolute;z-index:-1;left:5%;right:0;bottom:2%;height:75%;
+  background:radial-gradient(ellipse at 52% 55%,rgba(98,105,220,.20),rgba(31,190,190,.07) 42%,transparent 72%);
+  filter:blur(24px);transform:none;
+}
+.ph::after{content:none!important;display:none!important}
+.ph img{
+  display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;filter:drop-shadow(0 22px 28px rgba(0,0,0,.22));
+  mask-image:linear-gradient(to bottom,#000 0%,#000 94%,transparent 100%);
+}
+.ph .portrait-note{display:none!important}
+@media(max-width:760px){
+ .ph{grid-row:1;width:min(90vw,390px);height:min(62vh,520px);justify-self:center;margin:0 auto}
+ .ph::before{left:0;right:0}
+}
+
+
+/* Hanging ribbons: pull the main ribbon down to switch the site theme. */
+.ph{overflow:visible!important}
+.ph img{position:relative;z-index:1;object-fit:contain!important;object-position:center bottom!important;mask-image:linear-gradient(to bottom,#000 0%,#000 100%)!important}
+.hanging-ribbon{position:absolute;z-index:5;top:-18px;right:8%;width:78px;height:238px;padding:0;border:0;background:transparent;cursor:grab;touch-action:none;transform-origin:50% 0;filter:drop-shadow(0 10px 12px rgba(0,0,0,.24));animation:ribbon-sway 4.8s ease-in-out infinite}
+.hanging-ribbon:active{cursor:grabbing}
+.ribbon-string{position:absolute;top:0;left:50%;height:54px;width:1px;background:linear-gradient(to bottom,transparent,var(--mut));opacity:.8}
+.ribbon-cloth{position:absolute;top:48px;left:0;width:78px;height:174px;display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:14px 8px 18px;color:#fff;background:linear-gradient(100deg,#8d7cff,#5c4bd5 48%,#382a9d);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);box-shadow:inset 5px 0 9px rgba(255,255,255,.18),inset -5px 0 9px rgba(0,0,0,.18)}
+.ribbon-cloth span{writing-mode:vertical-rl;transform:rotate(180deg);font:800 9px "Instrument Sans",sans-serif;letter-spacing:.19em;white-space:nowrap}
+.ribbon-cloth b{font-size:15px;font-weight:500}
+.side-ribbon{right:auto;left:1%;top:42px;width:54px;height:176px;animation-delay:-1.8s;transform:scale(.78);opacity:.9;pointer-events:none}
+.side-ribbon .ribbon-string{height:35px}
+.side-ribbon .ribbon-cloth{top:32px;width:54px;height:136px;background:linear-gradient(100deg,#28b9b4,#168b91 55%,#11666e)}
+.side-ribbon .ribbon-cloth span{font-size:9px}
+@keyframes ribbon-sway{0%,100%{rotate:-2deg}50%{rotate:2.4deg}}
+.hanging-ribbon.is-pulled{animation:none;transition:transform .22s ease}
+@media(max-width:760px){.hanging-ribbon{right:5%;top:-14px;transform:scale(.82);transform-origin:top right}.side-ribbon{left:-1%;top:36px;transform:scale(.68)}}
+@media(prefers-reduced-motion:reduce){.hanging-ribbon{animation:none}}
+
+
+/* Single curtain-style theme pull cord */
+.ph{background:transparent!important;overflow:visible!important}
+.ph::before{content:"";position:absolute;z-index:-1;left:8%;right:8%;bottom:4%;height:58%;background:radial-gradient(ellipse,rgba(90,84,160,.16),rgba(18,19,22,0) 70%);filter:blur(14px)}
+.ph::after{content:none!important}
+.ph img{
+  display:block;position:relative;z-index:1;width:100%;height:100%;
+  object-fit:contain!important;object-position:center bottom!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;filter:drop-shadow(0 18px 28px rgba(0,0,0,.34));
+  mask-image:none!important
+}
+.hanging-ribbon{
+  position:absolute;z-index:8;top:-18px;right:5%;width:30px;height:310px;
+  padding:0;border:0;background:transparent;cursor:grab;touch-action:none;
+  transform-origin:50% 0;filter:drop-shadow(0 5px 8px rgba(0,0,0,.35));
+  animation:cord-sway 4.5s ease-in-out infinite
+}
+.hanging-ribbon:active{cursor:grabbing}
+.ribbon-string{
+  position:absolute;top:0;left:50%;height:258px;width:2px;
+  background:linear-gradient(to bottom,rgba(210,205,255,.12),#9b8cff 75%,#6c5ce7);
+  border-radius:3px;opacity:.95
+}
+.ribbon-cloth{
+  position:absolute;top:248px;left:50%;transform:translateX(-50%);
+  width:26px;height:62px;padding:0;border:1px solid rgba(255,255,255,.18);
+  border-radius:12px 12px 15px 15px;display:flex;align-items:center;justify-content:center;
+  color:#fff;background:linear-gradient(180deg,#9b8cff,#5c4bd5 70%,#382a9d);
+  box-shadow:inset 2px 0 5px rgba(255,255,255,.2),0 5px 14px rgba(0,0,0,.22)
+}
+.ribbon-cloth span{display:none}
+.ribbon-cloth b{font-size:13px;font-weight:500}
+.hanging-ribbon.is-pulled{animation:none;transition:transform .18s ease}
+@keyframes cord-sway{0%,100%{rotate:-1deg}50%{rotate:1.5deg}}
+@media(max-width:760px){
+  .hanging-ribbon{right:3%;top:-10px;transform:scale(.85);transform-origin:top right}
+  .ribbon-string{height:230px}
+  .ribbon-cloth{top:220px}
+}
+@media(prefers-reduced-motion:reduce){.hanging-ribbon{animation:none}}
+
+
+/* Exact original uploaded portrait: no AI redraw, no cutout artifacts */
+.ph{background:transparent!important;overflow:visible!important}
+.ph img{
+  width:100%;height:100%;object-fit:contain!important;object-position:center bottom!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  filter:none!important;mask-image:none!important
+}
+
+
+/* Final portrait finishing: transparent subject, no frame/card */
+.ph{
+  width:min(100%,560px)!important;height:min(78vh,720px)!important;
+  aspect-ratio:auto!important;justify-self:end!important;align-self:end!important;
+  position:relative!important;overflow:visible!important;
+  border:0!important;border-radius:0!important;outline:0!important;
+  background:transparent!important;box-shadow:none!important;
+  isolation:isolate;margin-right:1.5vw;
+}
+.ph::before,.ph::after{content:none!important;display:none!important}
+.ph img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  border:0!important;border-radius:0!important;outline:0!important;
+  background:transparent!important;box-shadow:none!important;
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,.34))!important;
+  mask-image:none!important;
+}
+@media(max-width:760px){
+  .ph{width:min(82vw,390px)!important;height:auto!important;aspect-ratio:678/986!important;justify-self:center!important;margin:24px auto 0!important}
+  .ph img{height:100%!important}
+}
+
+
+/* Preserve the complete blazer/shirt silhouette; transparent studio backdrop only */
+.ph{background:transparent!important;overflow:visible!important}
+.ph img{
+  display:block;width:100%;height:100%;object-fit:contain!important;
+  object-position:center bottom!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;mask-image:none!important;
+  filter:drop-shadow(0 18px 26px rgba(0,0,0,.30))
+}
+
+
+/* CareerPilot AI project door detail polish */
+.d2 .in h3{letter-spacing:-.025em}
+.d2 .in small{display:block;line-height:1.65}
+
+
+/* Competitor Monitoring Alert Tool project door */
+.d4 .in{padding:30px 20px 22px}
+.d4 .in h3{font-size:clamp(19px,1.65vw,24px);line-height:1.12}
+.d4 .in p{font-size:13px;line-height:1.48}
+.d4 .in small{font-size:11px;line-height:1.5}
+@media(max-width:980px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.doors{grid-template-columns:1fr;max-width:330px;margin:auto}}
+
+
+/* Contact and social profile links */
+.contact-kicker{margin-bottom:12px;color:#8d7cff;font-size:11px;font-weight:700;letter-spacing:.18em}
+footer h2{margin-bottom:14px}
+.contact-copy{max-width:56ch;margin:0 auto 30px;color:var(--mut);font-size:clamp(16px,2vw,19px);line-height:1.7}
+.contact-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.contact-actions .btn{margin:0}
+.contact-actions .contact-email{display:inline-flex;align-items:center;gap:12px}
+.contact-email span{color:#8d7cff;transition:transform .22s ease}
+.contact-email:hover span{transform:translate(2px,-2px)}
+.social-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+.social-links a{
+  display:inline-flex;align-items:center;gap:10px;padding:11px 18px;
+  border:1px solid var(--line);border-radius:999px;color:var(--fg);
+  text-decoration:none;font-weight:650;letter-spacing:.01em;
+  background:color-mix(in srgb,var(--card) 72%,transparent);
+  transition:transform .22s ease,border-color .22s ease,background .22s ease
+}
+.social-links a span{font-size:1.05em;color:#8d7cff;transition:transform .22s ease}
+.social-links a:hover{transform:translateY(-4px);border-color:#8d7cff;background:var(--card)}
+.social-links a:hover span{transform:translate(2px,-2px)}
+@media(max-width:560px){.social-links{gap:8px}.social-links a{padding:10px 14px;font-size:.92rem}}
+
+</style></head><body>
+<nav><b>Tanish Kumar</b><a class="h" href="#work">Projects</a><a class="h" href="#time">Journey</a><a class="h" href="#contact">Contact</a><button id="tg" aria-label="Switch theme">◐ Theme</button></nav>
+<section class="hero">
+<div><h1>Hi, I’m Tanish.<span>I am a</span></h1>
+<div class="tag"><i id="role">AI/ML Engineer</i></div>
+<p>B.Tech CSE (AI &amp; ML) student at SRM Institute of Science and Technology, Ghaziabad. I build multi-agent AI tools and machine learning features for real web products.</p>
+<a class="btn" href="#work">See my projects</a><a class="btn o" href="mailto:tanishkumar8929@gmail.com">Email me</a></div>
+<div class="ph"><img src="tanish-portrait-transparent.png" alt="Portrait of Tanish Kumar">
+<button class="hanging-ribbon pull-ribbon" id="pullRibbon" type="button" aria-label="Pull ribbon to switch website theme">
+  <span class="ribbon-string"></span><span class="ribbon-cloth"><span id="ribbonLabel">PULL TO SWITCH</span><b>✦</b></span>
+</button>
+
+</div>
+</section>
+<section id="work"><h2>Magic happens behind the doors</h2><p class="sub">Tap a door to open it.</p>
+<div class="doors">
+<button class="door d1" data-github="https://github.com/tanish0050/Converge-Multi-agent-AI" aria-expanded="false"><div class="frame"><div class="in"><h3>Converge</h3><p>A multi-agent AI workspace where Planner, Researcher, Reviewer and Editor agents work together on Gemini and compatible model APIs. Reads PDFs and images, connects to Google Drive, exports PDF or Markdown.</p><small>Python, Gemini API, SQLite, PyMuPDF, Google OAuth, Brevo · Dec 2026</small></div><div class="leaf">Converge</div></div></button>
+<button class="door d2" data-github="https://github.com/tanish0050/CareerPilot-AI-" aria-expanded="false"><div class="frame"><div class="in"><h3>CareerPilot AI</h3><p>A resume and career-roadmap platform. It extracts text from PDF resumes, supports career guidance, and saves roadmap checklist progress in the browser so users can continue tracking their progress.</p><small>Python 3.10+, FastAPI, Vanilla HTML, CSS, JavaScript, pypdf · Render deployment via render.yaml</small></div><div class="leaf">CareerPilot AI</div></div></button>
+<button class="door d3" data-github="https://github.com/tanish0050/Vinedu-LMS" aria-expanded="false"><div class="frame"><div class="in"><h3>Vinedu LMS</h3><p>As an AI/ML intern at Vinnpro Web Solutions, I added AI-driven features to a live learning management portal, from model work to testing and deployment.</p><small>Python ML stack, hybrid internship · Oct–Nov 2026</small></div><div class="leaf">Vinedu LMS</div></div></button>
+<button class="door d4" data-github="https://github.com/tanish0050/competitor-monitoring-alert-tool" aria-expanded="false"><div class="frame"><div class="in"><h3>Competitor Monitoring Alert Tool</h3><p>A web-based competitive intelligence tool that monitors competitor webpages for content changes, extracts SEO keywords, and sends email alerts when new content is detected.</p><small>Python, Flask, Requests, Beautiful Soup, SQLite, HTML, CSS, SMTP/Gmail, Render, Git, GitHub</small></div><div class="leaf">Competitor Monitor</div></div></button>
+</div></section>
+
+<!-- Interactive phone reveal: appears after a project door opens -->
+<div class="phone-overlay" id="phoneOverlay" aria-hidden="true">
+  <div class="phone-backdrop" data-phone-close></div>
+  <div class="phone-stage" role="dialog" aria-modal="true" aria-labelledby="phoneTitle" aria-describedby="phoneDescription">
+    <button class="phone-close" type="button" aria-label="Close project phone" data-phone-close>×</button>
+    <div class="phone-shell">
+      <div class="phone-side side-left"></div><div class="phone-side side-right"></div>
+      <div class="phone-screen">
+        <div class="phone-status"><span>9:41</span><span>●●●  ▰</span></div>
+        <div class="phone-island"></div>
+        <div class="phone-appbar"><span class="phone-mark">TK.</span><span>PORTFOLIO / 2026</span><span class="phone-live"><i></i> LIVE</span></div>
+        <div class="phone-scroll">
+          <div class="phone-kicker">SELECTED WORK <span>— 01 / 04</span></div>
+          <div class="phone-orbit"><span class="orbit-ring"></span><span class="orbit-dot"></span><span class="orbit-core">✳</span></div>
+          <div class="phone-eyebrow">PROJECT SPOTLIGHT</div>
+          <h3 id="phoneTitle">Converge</h3>
+          <p id="phoneDescription">A multi-agent AI workspace.</p>
+          <div class="phone-tech-label">BUILT WITH</div>
+          <p class="phone-tech" id="phoneTech"></p>
+          <a class="phone-github" id="phoneGithub" href="#" target="_blank" rel="noopener noreferrer">View on GitHub <span>↗</span></a>
+          <div class="phone-divider"></div>
+          <div class="phone-bottom-note"><span>DESIGNED & BUILT BY</span><strong>TANISH KUMAR</strong></div>
+          <button class="phone-back-btn" type="button" data-phone-close>Back to all projects <span>↗</span></button>
+        </div>
+        <div class="phone-home-indicator"></div>
+      </div>
+    </div>
+    <div class="phone-caption">A closer look at my work <span>✦</span></div>
+  </div>
+</div>
+<style>
+/* Door-to-phone reveal experience */
+.phone-overlay{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;visibility:hidden;pointer-events:none}
+.phone-overlay.is-open{visibility:visible;pointer-events:auto}
+.phone-backdrop{position:absolute;inset:0;background:rgba(7,9,16,.78);backdrop-filter:blur(14px);opacity:0;transition:opacity .45s ease}
+.phone-overlay.is-open .phone-backdrop{opacity:1}
+.phone-stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:18px;opacity:0;transform:translateY(42px) scale(.88);transition:opacity .5s ease,transform .65s cubic-bezier(.18,.8,.2,1)}
+.phone-overlay.is-open .phone-stage{opacity:1;transform:translateY(0) scale(1)}
+.phone-close{position:absolute;right:-48px;top:2px;width:38px;height:38px;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:4;backdrop-filter:blur(8px)}
+.phone-shell{position:relative;width:min(340px,78vw);height:min(690px,78vh);min-height:530px;padding:8px;border-radius:48px;background:linear-gradient(135deg,#555963,#111319 35%,#353943 70%,#090a0d);box-shadow:0 35px 100px rgba(0,0,0,.65),inset 0 1px 2px rgba(255,255,255,.5),0 0 0 1px rgba(255,255,255,.35);transform:rotateY(-12deg) rotateX(3deg);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.phone-overlay.is-open .phone-shell{transform:rotateY(0) rotateX(0)}
+.phone-side{position:absolute;top:115px;width:3px;height:62px;background:linear-gradient(#777,#202127);border-radius:4px}.side-left{left:-2px}.side-right{right:-2px;height:82px;top:155px}
+.phone-screen{height:100%;position:relative;overflow:hidden;border-radius:41px;background:radial-gradient(circle at 85% 24%,rgba(117,93,255,.18),transparent 35%),linear-gradient(155deg,#171a2b,#0c101c 62%,#15162a);color:#f7f7fb;font-family:'Instrument Sans',sans-serif}
+.phone-status{height:35px;padding:10px 24px 0;display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.04em;color:#e9e9f3}
+.phone-island{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:82px;height:22px;border-radius:20px;background:#030407;z-index:2}
+.phone-appbar{height:45px;padding:8px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.09);font-size:8px;letter-spacing:.13em;color:#a6a9bf}
+.phone-mark{font:800 17px 'Bricolage Grotesque',sans-serif;letter-spacing:-.08em;color:#fff}.phone-live{color:#a5f3d0;font-size:8px}.phone-live i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#4adea5;margin-right:4px;box-shadow:0 0 8px #4adea5}
+.phone-scroll{height:calc(100% - 104px);overflow:auto;padding:19px 22px 22px;scrollbar-width:none}.phone-scroll::-webkit-scrollbar{display:none}
+.phone-kicker,.phone-eyebrow,.phone-tech-label{font-size:8px;letter-spacing:.17em;font-weight:700;color:#9da2bd}.phone-kicker{display:flex;justify-content:space-between}.phone-orbit{height:125px;position:relative;display:grid;place-items:center;margin:7px 0 4px}.orbit-ring{width:94px;height:94px;border:1px solid rgba(147,133,255,.48);border-radius:50%;box-shadow:0 0 30px rgba(126,107,255,.14),inset 0 0 25px rgba(126,107,255,.08);animation:orbitPulse 3s ease-in-out infinite}.orbit-ring:before,.orbit-ring:after{content:'';position:absolute;border:1px solid rgba(147,133,255,.22);border-radius:50%;inset:14px}.orbit-ring:after{inset:-12px;border-style:dashed;animation:orbitSpin 18s linear infinite}.orbit-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#72e6dc;box-shadow:0 0 18px #72e6dc;top:13px;right:calc(50% - 47px)}.orbit-core{position:absolute;font-size:34px;color:#c4baff;text-shadow:0 0 25px #8875ff}
+.phone-eyebrow{color:#8c83ff;margin-top:2px}.phone-scroll h3{font:800 32px/1.04 'Bricolage Grotesque',sans-serif;letter-spacing:-.05em;margin:9px 0 10px;color:#fff}.phone-scroll>p:not(.phone-tech){font-size:12px;line-height:1.65;color:#b8bbcc;margin:0 0 19px}.phone-tech-label{margin-bottom:8px;color:#9da2bd}.phone-tech{font-size:10px;line-height:1.6;color:#e0ddff;background:rgba(131,113,255,.12);border:1px solid rgba(151,136,255,.2);padding:10px 12px;border-radius:12px;margin:0;overflow-wrap:anywhere}.phone-github{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:10px 12px;border:1px solid rgba(169,157,255,.35);border-radius:10px;background:rgba(131,113,255,.1);color:#f6f4ff;text-decoration:none;font:600 11px 'Instrument Sans',sans-serif}.phone-github:hover{background:rgba(131,113,255,.22)}.phone-github span{font-size:16px}.phone-divider{height:1px;background:rgba(255,255,255,.1);margin:20px 0 14px}.phone-bottom-note{display:flex;flex-direction:column;gap:3px}.phone-bottom-note span{font-size:7px;letter-spacing:.18em;color:#858ba8}.phone-bottom-note strong{font:700 12px 'Bricolage Grotesque',sans-serif;letter-spacing:.08em}.phone-back-btn{margin-top:19px;width:100%;padding:12px 14px;border:1px solid rgba(169,157,255,.4);border-radius:12px;background:linear-gradient(100deg,rgba(118,97,255,.22),rgba(79,212,213,.12));color:#f6f4ff;font:600 11px 'Instrument Sans',sans-serif;display:flex;justify-content:space-between;cursor:pointer}.phone-back-btn span{font-size:16px;line-height:12px}
+.phone-home-indicator{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:94px;height:4px;border-radius:4px;background:rgba(255,255,255,.75)}
+.phone-caption{font-size:11px;letter-spacing:.08em;color:#d7d8e4}.phone-caption span{color:#a99bff;margin-left:5px}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}@keyframes orbitPulse{50%{transform:scale(1.06);box-shadow:0 0 45px rgba(126,107,255,.25),inset 0 0 35px rgba(126,107,255,.15)}}
+@media(max-width:520px){.phone-overlay{padding:12px}.phone-shell{width:min(310px,82vw);height:min(640px,78dvh);min-height:500px;border-radius:42px}.phone-screen{border-radius:35px}.phone-close{right:-4px;top:-48px}.phone-stage{gap:12px}.phone-caption{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.phone-overlay *,.phone-overlay *:before,.phone-overlay *:after{animation:none!important;transition:none!important}}
+
+/* Final hero portrait treatment: original photo, transparent edges, no photo card or ribbon. */
+.ph{
+  width:min(100%,520px);height:min(76vh,680px);aspect-ratio:auto;
+  justify-self:end;align-self:end;position:relative;overflow:visible;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;margin-right:1vw;isolation:isolate;
+}
+.ph::before{
+  content:"";position:absolute;z-index:-1;left:5%;right:0;bottom:2%;height:75%;
+  background:radial-gradient(ellipse at 52% 55%,rgba(98,105,220,.20),rgba(31,190,190,.07) 42%,transparent 72%);
+  filter:blur(24px);transform:none;
+}
+.ph::after{content:none!important;display:none!important}
+.ph img{
+  display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;filter:drop-shadow(0 22px 28px rgba(0,0,0,.22));
+  mask-image:linear-gradient(to bottom,#000 0%,#000 94%,transparent 100%);
+}
+.ph .portrait-note{display:none!important}
+@media(max-width:760px){
+ .ph{grid-row:1;width:min(90vw,390px);height:min(62vh,520px);justify-self:center;margin:0 auto}
+ .ph::before{left:0;right:0}
+}
+
+</style>
+<section id="time"><h2>Let’s go back in time</h2><p class="sub">Where I’ve been so far.</p>
+<div class="tl"><div class="yr" id="yr">2026</div><div>
+<div class="ev" data-y="2026"><h3>AI/ML Intern, Vinnpro Web Solutions</h3><div class="w">Oct–Nov 2026, Ghaziabad (hybrid)</div><ul><li>Built AI features for the Vinedu LMS portal</li><li>Integrated ML into live web application workflows</li><li>Worked with the team on testing and deployment</li></ul></div>
+<div class="ev" data-y="2026"><h3>Hackathons and contests</h3><div class="w">2025–2026</div><ul><li>Certificate of Appreciation, Tech Sprint Hackathon, The NorthCap University</li><li>Adobe University Hackathon</li><li>ET AI Hackathon 2.0 — Participated in the national-level AI hackathon organized by The Economic Times (August 2026)</li><li>Bharatiya Antariksh Hackathon 2026 — Successfully submitted an idea addressing real-world space challenges; organized by ISRO and powered by Hack2skill</li><li>IBM Z Datathon 2026 — Participated in the global datathon hosted by Shooting Stars Foundation and powered by IBM</li><li>GeeksforGeeks CodeKshetra coding contest</li></ul></div>
+<div class="ev" data-y="2024"><h3>B.Tech CSE (AI &amp; ML), SRM IST Ghaziabad</h3><div class="w">2024–2028, CGPA 7.79</div><ul><li>Linear Algebra, Probability, DSA, OS, Computer Networks, ML, Deep Learning</li></ul></div>
+<div class="ev" data-y="2024"><h3>Senior Secondary, CBSE</h3><div class="w">2024, Gurgaon (Non-medical)</div></div>
+<div class="ev" data-y="2022"><h3>Secondary, CBSE</h3><div class="w">2022</div></div>
+</div></div></section>
+<section><h2>What I work with</h2><p class="sub">Languages, frameworks and tools.</p>
+<div class="sk"><span>Python</span><span>C/C++</span><span>SQL</span><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>OpenCV</span><span>CNNs, RNNs, LSTMs</span><span>Transformers</span><span>FastAPI</span><span>Flask</span><span>Pandas</span><span>NumPy</span><span>MySQL</span><span>Git</span><span>Linux</span></div></section>
+<footer id="contact">
+<div class="contact-kicker">OPEN TO OPPORTUNITIES</div>
+<h2>Let’s build something</h2>
+<p class="contact-copy">Have a project, opportunity, or idea in mind? I’m open to meaningful collaborations and exciting challenges. I’m also interested in internship opportunities—if you have a relevant opening, please feel free to get in touch. Tell me what you’re working on, and let’s see what we can create together.</p>
+<div class="contact-actions">
+<a class="btn contact-email" href="mailto:tanishkumar8929@gmail.com?subject=Let%27s%20connect&amp;body=Hi%20Tanish%2C%0A%0AI%27d%20like%20to%20talk%20about%20a%20project%20or%20opportunity.">Tell me about it <span>↗</span></a>
+<a class="btn o" href="tel:+918929319315">+91 89293 19315</a>
+</div>
+<div class="social-links" aria-label="Professional profiles">
+<a href="https://github.com/tanish0050" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub <span>↗</span></a>
+<a href="https://www.linkedin.com/in/tanish-kumar-3153a72b7/?locale=en_US" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn <span>↗</span></a>
+<a href="https://leetcode.com/u/pW6zegjcLs/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode">LeetCode <span>↗</span></a>
+</div>
+</footer>
+<script>
+const roles=["Problem Solver","AI/ML Engineer","Python Developer","Agent Builder"];
+let roleIndex=0;
+const role=document.getElementById("role");
+setInterval(()=>{
+  role.classList.add("out");
+  setTimeout(()=>{
+    roleIndex=(roleIndex+1)%roles.length;
+    role.textContent=roles[roleIndex];
+    role.classList.remove("out");
+  },300);
+},2200);
+
+const phoneOverlay=document.getElementById("phoneOverlay");
+const phoneTitle=document.getElementById("phoneTitle");
+const phoneDescription=document.getElementById("phoneDescription");
+const phoneTech=document.getElementById("phoneTech");
+const phoneGithub=document.getElementById("phoneGithub");
+let lastDoor=null;
+function closeProjectPhone(){
+  phoneOverlay.classList.remove("is-open");
+  phoneOverlay.setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+  document.querySelectorAll(".door").forEach((item)=>{
+    item.setAttribute("aria-expanded","false");item.setAttribute("aria-pressed","false");item.style.transform="";
+  });
+  if(lastDoor)lastDoor.focus();
+}
+document.querySelectorAll(".door").forEach((door,index)=>{
+  door.setAttribute("aria-pressed","false");
+  door.addEventListener("click",()=>{
+    lastDoor=door;
+    document.querySelectorAll(".door").forEach((item)=>{
+      item.setAttribute("aria-expanded",String(item===door));
+      item.setAttribute("aria-pressed",String(item===door));
+    });
+    const title=door.querySelector(".in h3");
+    const description=door.querySelector(".in p");
+    const tech=door.querySelector(".in small");
+    phoneTitle.textContent=title?title.textContent:"Project";
+    phoneDescription.textContent=description?description.textContent:"A project from my portfolio.";
+    phoneTech.textContent=tech?tech.textContent:"AI / ML · Software Development";
+    phoneGithub.href=door.dataset.github;
+    phoneOverlay.querySelector(".phone-kicker span").textContent=`— 0${index+1} / 04`;
+    // Let the physical door swing open before the phone rises into view.
+    phoneOverlay.classList.remove("is-open");
+    phoneOverlay.setAttribute("aria-hidden","false");
+    document.body.style.overflow="hidden";
+    setTimeout(()=>phoneOverlay.classList.add("is-open"),420);
+    setTimeout(()=>phoneOverlay.querySelector(".phone-close").focus(),650);
+  });
+});
+phoneOverlay.querySelectorAll("[data-phone-close]").forEach((button)=>button.addEventListener("click",closeProjectPhone));
+document.addEventListener("keydown",(event)=>{if(event.key==="Escape"&&phoneOverlay.classList.contains("is-open"))closeProjectPhone();});
+
+const root=document.documentElement;
+const themeButton=document.getElementById("tg");
+let savedTheme=null;
+try{savedTheme=localStorage.getItem("t")}catch(e){}
+// Start in dark mode as requested; the pull cord can switch themes.
+function applyTheme(next){
+  root.dataset.theme=next;
+  themeButton.setAttribute("aria-label",next==="dark"?"Switch to light theme":"Switch to dark theme");
+  const label=document.getElementById("ribbonLabel");
+  if(label)label.textContent=next==="dark"?"PULL FOR LIGHT":"PULL FOR DARK";
+  try{localStorage.setItem("t",next)}catch(e){}
+}
+function toggleTheme(){applyTheme(root.dataset.theme==="dark"?"light":"dark")}
+themeButton.addEventListener("click",toggleTheme);
+const pullRibbon=document.getElementById("pullRibbon");
+if(pullRibbon){
+  let startY=0,dragged=false;
+  pullRibbon.addEventListener("pointerdown",(event)=>{startY=event.clientY;dragged=false;pullRibbon.setPointerCapture(event.pointerId);pullRibbon.classList.add("is-pulled")});
+  pullRibbon.addEventListener("pointermove",(event)=>{if(!pullRibbon.hasPointerCapture(event.pointerId))return;const dy=Math.max(0,Math.min(90,event.clientY-startY));if(dy>4)dragged=true;pullRibbon.style.transform=`translateY(${dy}px) rotate(${dy*.035}deg)`});
+  pullRibbon.addEventListener("pointerup",()=>{pullRibbon.classList.remove("is-pulled");pullRibbon.style.transform="";if(dragged)toggleTheme()});
+  pullRibbon.addEventListener("pointercancel",()=>{pullRibbon.classList.remove("is-pulled");pullRibbon.style.transform=""});
+  pullRibbon.addEventListener("click",(event)=>{if(event.detail===0)toggleTheme()});
+}
+if(root.dataset.theme)applyTheme(root.dataset.theme);
+
+const year=document.getElementById("yr");
+const yearObserver=new IntersectionObserver((entries)=>{
+  entries.forEach((entry)=>{
+    if(entry.isIntersecting)year.textContent=entry.target.dataset.y;
+  });
+},{rootMargin:"-40% 0px -45% 0px"});
+document.querySelectorAll(".ev").forEach((event)=>yearObserver.observe(event));
+
+document.querySelectorAll("section,footer").forEach((element)=>element.classList.add("reveal"));
+const revealObserver=new IntersectionObserver((entries,observer)=>{
+  entries.forEach((entry)=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach((element)=>revealObserver.observe(element));
+
+document.querySelectorAll('a[href^="#"]').forEach((link)=>{
+  link.addEventListener("click",(event)=>{
+    const target=document.querySelector(link.getAttribute("href"));
+    if(target){event.preventDefault();target.scrollIntoView({behavior:"smooth"});}
+  });
+});
+
+// Gentle 3D project-card motion (disabled for touch and reduced-motion users).
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduceMotion && window.matchMedia("(pointer:fine)").matches) {
+  document.querySelectorAll(".door").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      if (card.getAttribute("aria-expanded") === "true") return;
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `translateY(-7px) rotateX(${y * -5}deg) rotateY(${x * 5}deg)`;
+    });
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
+    });
+  });
+}
+
+</script></body></html>
